@@ -77,6 +77,12 @@ jobs:
         run: |
           ./build-all.sh 3
 
+      # The .pc, .la, CMake and *-config files hold the folder of the build machine. Name the default folder instead.
+      - name: Set the install folder
+        run: |
+          grep -rIlE '/runner/work/[^/]+/[^/]+/ps3dev' ps3dev \
+            | xargs perl -pi -e 's{/(?:home|Users)/runner/work/[^/\s]+/[^/\s]+/ps3dev}{/usr/local/ps3dev}g'
+
       - name: Build Package
         run: |
            tar -zcvf ps3dev-${{ matrix.os }}-${{ runner.arch }}.tar.gz ps3dev/
