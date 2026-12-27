@@ -138,6 +138,8 @@ export PSL1GHT="${PSL1GHT:-$PS3DEV}"
 export PS3DEV_ROOT_DIR="$ROOT_DIR"
 export PS3DEV_BUILD_DIR="$BUILD_DIR"
 export NO_SAVANNAH="${NO_SAVANNAH:-1}"
+# Force C locale so legacy Autoconf sed ranges (e.g. libmikmod) work on non-C hosts.
+export LC_ALL=C
 export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin"
 
 if command -v gmake >/dev/null 2>&1; then
